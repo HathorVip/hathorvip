@@ -2608,15 +2608,16 @@ def show_profile_page():
         for idx, video in enumerate(videos):
             with video_cols[idx % len(video_cols)]:
                 # Video title if provided
-                video_title = video.get('title', f'Video {idx + 1}')
+                if isinstance(video, dict):
+                    video_title = video.get('title', f'Video {idx + 1}')
+                    video_url = video.get('url', '')
+                else:
+                    video_title = f'Video {idx + 1}'
+                    video_url = video
+                
                 st.markdown(f'<div style="font-family: \'Cinzel\', serif; font-size: 1.1rem; color: #d4af37; margin-bottom: 0.5rem; text-align: center;">{video_title}</div>', unsafe_allow_html=True)
                 
                 # Display video
-                if isinstance(video, dict):
-                    video_url = video.get('url', '')
-                else:
-                    video_url = video
-                
                 if video_url:
                     # Streamlit native video player
                     st.video(video_url)
